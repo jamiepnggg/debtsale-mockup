@@ -455,11 +455,11 @@
             <tr>
               <td class="num">7641540</td><td>KBank_DS_Alpha_01</td><td class="num">KBK_DS_01-20260710-0044</td>
               <td class="num">2026-07-15 00:00</td>
-              <td><span class="pill p-red"><span class="dot"></span>REVOKED</span></td>
-              <td><span class="tag">Normal</span></td><td class="num">0</td>
+              <td><span class="pill p-red"><span class="dot"></span>CANCELLED</span> <span class="tag" style="color:var(--red);background:var(--red-soft);margin-left:4px">40 revoked</span></td>
+              <td><span class="tag">Normal</span></td><td class="num">0<div class="muted" style="font-size:11px;margin-top:2px">40 submitted</div></td>
               <td class="num">฿ 0</td><td class="num">฿ 88,888</td><td class="num">฿ 0</td>
               <td class="muted">2026-07-10 09:25</td>
-              <td><span class="link" onclick="openDetail()">View Batch Detail</span></td>
+              <td><span class="link" onclick="openDetail3()">View Batch Detail</span></td>
             </tr>
           </tbody>
         </table>
@@ -571,6 +571,111 @@
         </div>
       </div>
     </section>
+    <!-- ================= BATCH DETAIL 3 (CANCELLED — all loans revoked) ================= -->
+    <section id="view-detail3" class="hidden">
+      <span class="backlink" onclick="go('batch')">← Back to Batch Management</span>
+
+      <div class="stepper">
+        <div class="stp done"><span class="c">✓</span><span class="lb">Init</span></div><div class="conn"></div>
+        <div class="stp done"><span class="c">✓</span><span class="lb">Cutting Off</span></div><div class="conn"></div>
+        <div class="stp done"><span class="c">✓</span><span class="lb" style="color:#0f766e">Bank DD</span></div><div class="conn"></div>
+        <div class="stp done"><span class="c">✓</span><span class="lb">Selling</span></div><div class="conn"></div>
+        <div class="stp cur"><span class="c" style="background:var(--red)">✕</span><span class="lb" style="color:var(--red)">Cancelled</span></div>
+      </div>
+
+      <!-- Batch Info -->
+      <div class="sec">
+        <div class="hd" onclick="toggleSec(this)"><span class="cv">▾</span> Batch Info</div>
+        <div class="bd">
+          <div class="kvgrid">
+            <div class="kv2"><span class="kl">Batch No：</span><span class="vl">KBK_DS_01-20260710-0044</span></div>
+            <div class="kv2"><span class="kl">Batch Status：</span><span class="vl">CANCELLED</span></div>
+            <div class="kv2"><span class="kl">Funder Name：</span><span class="vl">KBank_DS_Alpha_01</span></div>
+            <div class="kv2"><span class="kl">Batch Create Time：</span><span class="vl">2026-07-10 09:25:00</span></div>
+            <div class="kv2"><span class="kl">Batch Created By：</span><span class="vl">jamie.hopy@monee.com</span></div>
+            <div class="kv2"><span class="kl">Batch Cutoff Time：</span><span class="vl">2026-07-15 00:00:00</span></div>
+            <div class="kv2"><span class="kl">Batch Target Selling Value：</span><span class="vl">฿ 88,888</span></div>
+            <div class="kv2"><span class="kl">Batch Actual Selling Value：</span><span class="vl">฿ 0</span></div>
+            <div class="kv2"><span class="kl">Batch Target Selling Date：</span><span class="vl">2026-07-15 00:00:00</span></div>
+            <div class="kv2"><span class="kl">Source Pool：</span><span class="vl">POOL-7641540</span></div>
+            <div class="kv2"><span class="kl">Purchase Premium：</span><span class="vl">฿ 0</span></div>
+            <div class="kv2"><span class="kl">Batch Confirmed By：</span><span class="vl">jamie.hopy@monee.com</span></div>
+          </div>
+
+          <div class="toolrow"><span>⟳</span><span>⚙</span></div>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">Bank DD result — which submitted loans the bank <b>accepted</b> vs <b>rejected</b>. When <b>all loans are revoked</b> from the batch, it moves to <b>Cancelled</b> instead of Sold; revoked loans are returned to the pool for a future batch.</div>
+          <table class="dtable">
+            <thead><tr><th>Loan Debt Sale Status</th><th>Loan Count</th><th>Total Loan Amount</th><th style="text-align:right">Export</th><th>Remarks</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill p-green"><span class="dot"></span>APPROVED · SOLD</span></td><td class="num">0</td><td class="num">฿ 0</td><td style="text-align:right" class="muted">—</td><td class="muted" style="white-space:normal;max-width:260px">No loans left to sell</td></tr>
+              <tr><td><span class="pill p-red"><span class="dot"></span>REVOKED</span><div class="muted" style="font-size:11px;margin-top:2px">all loans revoked · returned to pool</div></td><td class="num">40</td><td class="num">฿ 120,000</td><td style="text-align:right"><span class="link">Download CSV</span></td><td class="muted" style="white-space:normal;max-width:260px">Entire batch revoked, batch auto-cancelled</td></tr>
+              <tr><td><b>TOTAL SUBMITTED</b></td><td class="num"><b>40</b></td><td class="num"><b>฿ 120,000</b></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+
+          <div class="toolrow"><span>⟳</span><span>⚙</span></div>
+          <table class="dtable">
+            <thead><tr><th style="width:26%">Traffic Control</th><th>Range</th><th style="text-align:right;width:20%">Current Value</th></tr></thead>
+            <tbody><tr>
+              <td>Batch Total OS</td>
+              <td><span class="tc-input">฿ 0</span> &nbsp;<span style="color:var(--ink-3)">~</span>&nbsp; <span class="tc-input">฿ 120,000</span><div class="muted" style="font-size:11px;margin-top:4px">recomputed after revoke — all 40 loans revoked (฿120,000)</div></td>
+              <td class="num" style="text-align:right">฿ 0</td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="sec">
+        <div class="hd" onclick="toggleSec(this)"><span class="cv">▾</span> Activity</div>
+        <div class="bd">
+          <table class="dtable">
+            <thead><tr><th>Activity</th><th>Create Time</th><th>Update Time</th></tr></thead>
+            <tbody>
+              <tr><td>@schedule <b style="color:var(--red)">cancelled</b> the Batch — all loans revoked</td><td class="muted">2026-07-14 10:02:41</td><td class="muted">2026-07-14 10:02:41</td></tr>
+              <tr><td>jamie.hopy@monee.com revoked <b style="color:var(--red)">entire Batch (40 loans)</b> — returned to POOL-7641540</td><td class="muted">2026-07-14 10:02:40</td><td class="muted">2026-07-14 10:02:40</td></tr>
+              <tr><td>@schedule bank DD result received — <b style="color:var(--green)">40 accepted</b> / <b style="color:var(--red)">0 rejected</b></td><td class="muted">2026-07-11 05:12:30</td><td class="muted">2026-07-11 05:12:30</td></tr>
+              <tr><td>@schedule cutoff over the Batch</td><td class="muted">2026-07-11 05:08:48</td><td class="muted">2026-07-11 05:08:48</td></tr>
+              <tr><td>@schedule cutoff the Batch</td><td class="muted">2026-07-11 04:25:16</td><td class="muted">2026-07-11 04:25:16</td></tr>
+              <tr><td>jamie.hopy@monee.com create the Batch</td><td class="muted">2026-07-10 09:25:00</td><td class="muted">2026-07-10 09:25:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Associated Ticket -->
+      <div class="sec">
+        <div class="hd" onclick="toggleSec(this)"><span class="cv">▾</span> Associated Ticket</div>
+        <div class="bd">
+          <table class="dtable"><thead><tr><th>Ticket Type</th><th>Status</th><th>Create Time</th><th>Last Update Time</th></tr></thead></table>
+          <div class="empty"><div class="ic">▢</div>No data</div>
+        </div>
+      </div>
+
+      <!-- Operations -->
+      <div class="sec">
+        <div class="hd" onclick="toggleSec(this)"><span class="cv">▾</span> Operations</div>
+        <div class="bd">
+          <div class="muted" style="font-size:12.5px">No operations available — all loans have been revoked and the batch is cancelled.</div>
+        </div>
+      </div>
+
+      <!-- Files -->
+      <div class="sec">
+        <div class="hd" onclick="toggleSec(this)"><span class="cv">▾</span> Files</div>
+        <div class="bd">
+          <table class="dtable">
+            <thead><tr><th>File Name</th><th>File Type</th><th>Created By</th><th>Create Time</th><th style="text-align:right">Link</th></tr></thead>
+            <tbody>
+              <tr><td>loan_list_initial_20260710.csv</td><td class="muted">Sent → Bank</td><td class="muted">@schedule</td><td class="muted">2026-07-10 09:30</td><td style="text-align:right"><span class="link">Link</span></td></tr>
+              <tr><td>bank_dd_result_20260711.csv</td><td class="muted">Result ← Bank</td><td class="muted">@schedule</td><td class="muted">2026-07-11 05:12</td><td style="text-align:right"><span class="link">Link</span></td></tr>
+              <tr><td>revoked_loans_20260714.csv</td><td class="muted">Sent → Pool</td><td class="muted">jamie.hopy@monee.com</td><td class="muted">2026-07-14 10:02</td><td style="text-align:right"><span class="link">Link</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ================= BATCH DETAIL 2 (drill-down page — MISMATCH / "not happy" example) ================= -->
     <section id="view-detail2" class="hidden">
@@ -1033,6 +1138,7 @@
   function go(v){
     document.getElementById('view-detail').classList.add('hidden');
     document.getElementById('view-detail2').classList.add('hidden');
+    document.getElementById('view-detail3').classList.add('hidden');
     document.getElementById('view-pooldetail').classList.add('hidden');
     document.getElementById('view-lenderlist').classList.add('hidden');
     document.getElementById('view-lenderdetail').classList.add('hidden');
@@ -1052,7 +1158,7 @@
     window.scrollTo(0,0);
   }
   function goLenderList(){
-    ['view-pool','view-batch','view-recon','view-pooldetail','view-detail','view-detail2','view-lenderdetail'].forEach(function(id){
+    ['view-pool','view-batch','view-recon','view-pooldetail','view-detail','view-detail2','view-detail3','view-lenderdetail'].forEach(function(id){
       document.getElementById(id).classList.add('hidden');
     });
     document.querySelector('.subtabs').classList.add('hidden');
@@ -1064,7 +1170,7 @@
     window.scrollTo(0,0);
   }
   function openLenderDetail(){
-    ['view-pool','view-batch','view-recon','view-pooldetail','view-detail','view-detail2','view-lenderlist'].forEach(function(id){
+    ['view-pool','view-batch','view-recon','view-pooldetail','view-detail','view-detail2','view-detail3','view-lenderlist'].forEach(function(id){
       document.getElementById(id).classList.add('hidden');
     });
     document.querySelector('.subtabs').classList.add('hidden');
@@ -1091,6 +1197,7 @@
     document.getElementById('view-batch').classList.add('hidden');
     document.getElementById('view-pooldetail').classList.add('hidden');
     document.getElementById('view-detail2').classList.add('hidden');
+    document.getElementById('view-detail3').classList.add('hidden');
     document.getElementById('view-lenderlist').classList.add('hidden');
     document.getElementById('view-lenderdetail').classList.add('hidden');
     document.querySelector('.subtabs').classList.add('hidden');
@@ -1108,7 +1215,19 @@
     document.getElementById('view-lenderlist').classList.add('hidden');
     document.getElementById('view-lenderdetail').classList.add('hidden');
     document.querySelector('.subtabs').classList.add('hidden');
+    document.getElementById('view-detail3').classList.add('hidden');
     document.getElementById('view-detail2').classList.remove('hidden');
+    document.getElementById('lnk-pool').classList.remove('active');
+    document.getElementById('lnk-batch').classList.add('active');
+    document.getElementById('crumbtail').textContent='Batch Management / Batch Detail';
+    window.scrollTo(0,0);
+  }
+  function openDetail3(){
+    ['view-pool','view-batch','view-pooldetail','view-detail','view-detail2','view-lenderlist','view-lenderdetail'].forEach(function(id){
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.querySelector('.subtabs').classList.add('hidden');
+    document.getElementById('view-detail3').classList.remove('hidden');
     document.getElementById('lnk-pool').classList.remove('active');
     document.getElementById('lnk-batch').classList.add('active');
     document.getElementById('crumbtail').textContent='Batch Management / Batch Detail';
@@ -1119,6 +1238,7 @@
     document.getElementById('view-batch').classList.add('hidden');
     document.getElementById('view-detail').classList.add('hidden');
     document.getElementById('view-detail2').classList.add('hidden');
+    document.getElementById('view-detail3').classList.add('hidden');
     document.getElementById('view-lenderlist').classList.add('hidden');
     document.getElementById('view-lenderdetail').classList.add('hidden');
     document.querySelector('.subtabs').classList.add('hidden');
@@ -1142,6 +1262,7 @@
     else if(v==='recon') go('recon');
     else if(v==='detail') openDetail();
     else if(v==='detail2') openDetail2();
+    else if(v==='detail3') openDetail3();
     else if(v==='pooldetail') openPoolDetail();
     else if(v==='lenderlist') goLenderList();
     else if(v==='lenderdetail') openLenderDetail();
